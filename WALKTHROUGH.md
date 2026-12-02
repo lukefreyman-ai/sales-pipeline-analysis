@@ -102,7 +102,7 @@ understated and nobody knows by how much.
 with inline SVG. No JavaScript, no CDN, no build step. It is generated from the
 results, so it cannot disagree with the SQL, and it opens from a double click.
 
-## Questions to expect
+## Common questions
 
 **Why is activation so low? Is the data broken?**
 Partly observation window, mostly real. Correcting for censoring moves ever-activated
