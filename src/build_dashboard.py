@@ -87,12 +87,13 @@ def funnel_svg(data, width=560):
     return "".join(out)
 
 
-def line_svg(xs, series, width=560, height=180, pad=38):
-    """series: list of (name, values, color, fmt)."""
+def line_svg(xs, series, width=560, height=210, pad=46):
+    """series: list of (name, values, color, fmt). Each series is scaled to its own
+    maximum, so the shapes are comparable; the legend carries the peak value."""
     out = [f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" '
            f'role="img" aria-label="line chart">']
     x0, x1 = pad + 18, width - 12
-    y0, y1 = height - pad, 14
+    y0, y1 = height - pad, 34
     for name, vals, color, fmt in series:
         vmax = max(vals) or 1
         pts = []
@@ -106,8 +107,11 @@ def line_svg(xs, series, width=560, height=180, pad=38):
             x = x0 + (x1 - x0) * (i / max(1, len(vals) - 1))
             y = y0 - (y0 - y1) * (v / vmax)
             out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{color}"/>')
-        out.append(f'<text x="{x1}" y="{y1 - 2}" text-anchor="end" font-size="10" '
-                   f'fill="{color}">{name} (peak {fmt(max(vals))})</text>')
+    for i, (name, vals, color, fmt) in enumerate(series):
+        ly = 12 + i * 13
+        out.append(f'<rect x="{x0}" y="{ly - 7}" width="9" height="3" fill="{color}"/>')
+        out.append(f'<text x="{x0 + 14}" y="{ly}" font-size="10" fill="{MUTED}">'
+                   f'{name}, peak {fmt(max(vals))}</text>')
     out.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="{GRID}"/>')
     for i, x in enumerate(xs):
         px = x0 + (x1 - x0) * (i / max(1, len(xs) - 1))
@@ -126,7 +130,8 @@ def table(headers, body_rows):
     th = "".join(f"<th>{h}</th>" for h in headers)
     tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
                  for r in body_rows)
-    return f'<table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
+    return (f'<div class="scroll"><table><thead><tr>{th}</tr></thead>'
+            f'<tbody>{tr}</tbody></table></div>')
 
 
 def main() -> int:
@@ -242,7 +247,8 @@ def main() -> int:
   .card {{ background: #fff; border: 1px solid {GRID}; border-radius: 6px; padding: 16px 18px; }}
   .card h2 {{ font-size: 14px; margin: 0 0 2px; }}
   .note {{ font-size: 11px; color: {MUTED}; margin: 0 0 12px; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
+  .scroll {{ overflow-x: auto; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 12px; min-width: 300px; }}
   th {{ text-align: left; font-weight: 600; color: {MUTED}; font-size: 10px;
         text-transform: uppercase; letter-spacing: 0.04em; padding: 4px 6px;
         border-bottom: 1px solid {GRID}; }}
