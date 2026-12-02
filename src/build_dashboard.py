@@ -208,13 +208,14 @@ def main() -> int:
         card("Lead type",
              "The label the sales team put on the lead before it closed.",
              table(["Lead type", "Won", "Activated", "Revenue per won deal"],
-                   [(r["lead_type"], fnum(r["won"]), fnum(r["activated"]),
-                     brl(r["gmv_per_won_brl"])) for r in lead])),
+                   [(r["lead_type"].replace("_", " "), fnum(r["won"]),
+                     fnum(r["activated"]), brl(r["gmv_per_won_brl"]))
+                    for r in lead])),
         card("Top segments by revenue",
              "Business segments with at least 10 won deals.",
-             table(["Segment", "Won", "Activation %", "Revenue", "Per won deal"],
-                   [(r["segment"], fnum(r["won"]), r["activation_pct"] + "%",
-                     brl(r["gmv_brl"]), brl(r["gmv_per_won_brl"]))
+             table(["Segment", "Won", "Activation %", "Revenue per won deal"],
+                   [(r["segment"].replace("_", " "), fnum(r["won"]),
+                     r["activation_pct"] + "%", brl(r["gmv_per_won_brl"]))
                     for r in segment[:10]])),
         card("Activation measured on a fair window",
              "The order data stops before the last deal was won, so late deals cannot "
