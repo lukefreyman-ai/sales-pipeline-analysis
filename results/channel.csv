@@ -1,0 +1,11 @@
+channel,mqls,won,win_rate_pct,activated,gmv_brl,gmv_per_mql_brl,median_cycle_days
+organic_search,2296,271,11.8,112,206996.0,90.0,14.0
+paid_search,1586,195,12.3,101,152797.0,96.0,15.0
+social,1350,75,5.6,31,43418.0,32.0,30.0
+unknown,1159,193,16.7,85,214726.0,185.0,11.0
+direct_traffic,499,56,11.2,31,21885.0,44.0,10.0
+email,493,15,3.0,6,8485.0,17.0,21.0
+referral,284,24,8.5,9,17887.0,63.0,19.0
+other,150,4,2.7,2,6889.0,46.0,9.0
+display,118,6,5.1,2,923.0,8.0,9.0
+other_publicities,65,3,4.6,0,0.0,0.0,35.0

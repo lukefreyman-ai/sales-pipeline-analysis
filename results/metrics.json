@@ -1,0 +1,33 @@
+{
+  "mqls": 8000,
+  "won": 842,
+  "mql_to_won_pct": 10.5,
+  "activated": 379,
+  "won_to_activated_pct": 45.0,
+  "scaled": 111,
+  "activated_to_scaled_pct": 29.3,
+  "mql_window": [
+    "2017-06-14",
+    "2018-05-31"
+  ],
+  "won_window": [
+    "2017-12-05",
+    "2018-11-14"
+  ],
+  "order_window": [
+    "2016-09-04 21:15:19",
+    "2018-09-03 09:06:57"
+  ],
+  "order_lines": 112101,
+  "gmv_from_won_deals_brl": 674005.39,
+  "median_cycle_days": 14.0,
+  "median_days_to_first_order": 44.0,
+  "best_channel_by_win_rate": "paid_search 12.3%",
+  "worst_channel_by_win_rate": "email 3.0%",
+  "top5pct_share_of_gmv": 67.3,
+  "reps_compared": 15,
+  "untagged_mqls": 1159,
+  "won_deals_with_zero_gmv": 463,
+  "activation_pct_60day_window": 32.6,
+  "won_after_order_data_ends": 48
+}
