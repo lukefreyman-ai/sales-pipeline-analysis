@@ -5,7 +5,8 @@ deals and 112,101 order lines, written in SQL and run in DuckDB.
 Funnel conversion, win rates, sales cycle, cohort revenue and the question most
 pipeline reporting skips: how much of what the team closed ever turned into money.
 
-[Dashboard](dashboard/index.html) (open the file locally, it is self-contained).
+**Dashboard:** https://lukefreyman-ai.github.io/sales-pipeline-analysis/dashboard/
+(one HTML file, no JavaScript, generated from `results/`).
 
 Every number below is written by `run.py` into `results/` and injected into this
 file by `src/write_docs.py`.
