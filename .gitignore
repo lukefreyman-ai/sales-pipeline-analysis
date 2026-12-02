@@ -10,3 +10,5 @@ logs/
 work/
 output/
 data/raw/
+*.duckdb
+*.duckdb.wal
